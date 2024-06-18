@@ -3,7 +3,8 @@
 This is a collection of my Obsidian scripts which I use with my [Obsidian](https://help.obsidian.md/Home) Vault and the [Templater](https://silentvoid13.github.io/Templater/introduction.html) plugin.
 
 - Table of Contents
-  - [Troubleshooting Note Setup](#troubleshooting-directory-setup)
+  - [Troubleshooting Directory](#troubleshooting-directory-setup)
+  - [Troubleshooting Note](#troubleshooting-note-setup)
 
 ---
 # Troubleshooting Directory Setup
