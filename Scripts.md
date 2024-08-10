@@ -3,11 +3,21 @@
 This is a collection of my Obsidian scripts which I use with my [Obsidian](https://help.obsidian.md/Home) Vault and the [Templater](https://silentvoid13.github.io/Templater/introduction.html) plugin.
 
 - Table of Contents
-  - [Troubleshooting Directory](#troubleshooting-directory-setup)
-  - [Troubleshooting Note](#troubleshooting-note-setup)
+  - [Scripts](#scripts)
+    - [Troubleshooting Directory](#troubleshooting-directory-setup)
+    - [Troubleshooting Note](#troubleshooting-note-setup)
+  - [Utilities](#utilities)
+    - [Error Utilities](#error-utilities)
+    - [Obsidian Utilities](#obsidian-utilities)
+    - [String Utilities](#string-utilities)
+
 
 ---
-# Troubleshooting Directory Setup
+## Scripts
+
+The following is a collection of scripts I have written which allow me to complete various tasks inside of my notebook.  Some are specific to templates and others are more general purpose
+
+### Troubleshooting Directory Setup
 
 **Script:** [createResourceFolderWTroubleshooting.js](https://github.com/tkottke90/Obsidan-Styles/blob/main/scripts/createResourceFolderWTroubleshooting.js)
 
@@ -44,7 +54,7 @@ When the template executes, you will be prompted to enter the **full path** of y
 > In the example above, I would have entered "_Projects/Project A_" into the prompt.  This creates the "Project A" folder, the "Project A/Troubleshooting" folder, and the "Project A.md" file.  If I had done simply "_Projects_" then it would have made a "_Projects.md_" file and a "Troubleshooting" folder in my Projects directory
 
 ---
-# Troubleshooting Note Setup
+### Troubleshooting Note Setup
 
 **Script:** [troubleshootingSetup.js](https://github.com/tkottke90/Obsidan-Styles/blob/main/scripts/troubleshootingSetup.js)
 
@@ -60,3 +70,44 @@ Inside of Obsidian, my template then includes the following line which will firs
 ```md
 # <% tp.user.renameAndTitle(tp, "What are you troubleshooting?") %>
 ```
+
+---
+## Utilities
+
+As a software engineer I try to avoid duplicated code.  I (like many) have found that it leads to extra long refactoring sessions when you have to find that very last instance in an otherwise simple fix OR one gets missed and it breaks production and you spend a ton of time trying to find/fix it only to realize what was missed.  TLDR: DRY code saves lives.
+
+Each of my utility modules (found in the `lib` folder) are functions which return the module.  Why did I do this?  Because I was lazy and Obsidian seems to only allow the default export to be a function.  So each of the modules (such as the `obsidianUtils`) is a function which returns the inner functions:
+
+```js
+module.export = (tp) => {
+  const { getFilesInFolder } = tp.user.obsidianUtils()
+
+  // ...
+
+  const files = getFilesInFolder(path)
+}
+```
+
+### Error Utilities
+
+Error Utilities is designed to help manage (what I see as) an otherwise annoying Error system.  Currently only one function exists in the module at this time.
+
+```js
+function throwError(type: string, message: string) => throws Error
+```
+
+Simply put this function helps with Errors since I do not want a separate class for each type of error but I do sometimes want to change what that Error Type is.
+
+```js
+throwError('ValueError', 'Int cannot be used as a string')
+
+// Error: Int cannot be used as a string' 
+```
+
+### Obsidian Utilities
+
+
+
+
+### String Utilities
+

@@ -9,6 +9,14 @@ This contains details about using the Obsidian Styles Repo in your own Obsidian 
 - `templates` - Contains a collection of templates I like using.  Most which are tied to a script.
 
 --- 
+# Prerequisite
+
+For Javascript and Templates I am using 2 plugins in my Obsidian Vaults:
+
+1. [Templater](https://github.com/SilentVoid13/Templater) - Needed to drive the execution of the Templates and Javascript
+2. [Dataview](https://blacksmithgu.github.io/obsidian-dataview/) - Needed to drive the "_Component_" templates as well as dynamic list/table generation inside of templates.
+
+It is recommend you install both of these in your Vault if you are using this repository.
 
 # Download Instructions
 
